@@ -11,39 +11,39 @@ permissions:
   contents: read
 jobs:
   python:
-  name: Python tests and SAST
-  runs-on: ubuntu-latest
-  steps:
-    - name: Checkout code
-      uses: actions/checkout@v7
-      with:
-        persist-credentials: false
-    - name: Set up Python
-      uses: actions/setup-python@v7
-      with:
-        python-version: '3.13'
-    - name: Unit tests
-      run: python -m unittest discover -v
-    - name: Install Bandit
-      run: python -m pip install bandit
-    - name: Scan Python code
-      run: bandit -q app.
+    name: Python tests and SAST
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Unit tests
+        run: python -m unittest discover -v
+      - name: Install Bandit
+        run: python -m pip install bandit
+      - name: Scan Python code
+        run: bandit -q app.
   infrastructure:
-  name: Terraform policy check
-  runs-on: ubuntu-latest
-  steps:
-    - name: Checkout code
-      uses: actions/checkout@v7
-      with:
-        persist-credentials: false
-   - name: Set up Python
-     uses: actions/setup-python@v7
-     with:
-       python-version: '3.13'
-   - name: Install Checkov
-     run: python -m pip install checkov
-   - name: Check SSH exposure rule
-     run: checkov -d infra --framework terraform --check CKV_AWS_24
+    name: Terraform policy check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Install Checkov
+        run: python -m pip install checkov
+      - name: Check SSH exposure rule
+        run: checkov -d infra --framework terraform --check CKV_AWS_24
   container:
     name: Container vulnerability scan
     runs-on: ubuntu-latest
